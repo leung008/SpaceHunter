@@ -13,6 +13,8 @@ A gothic Castlevania-style 2D action-platformer built for the web with Vite, Typ
 
 ## Controls
 
+### Keyboard / Mouse
+
 | Action | Keys / Input |
 | --- | --- |
 | Move | `A` / `D` or `←` / `→` |
@@ -23,6 +25,21 @@ A gothic Castlevania-style 2D action-platformer built for the web with Vite, Typ
 | Energy Blade Melee | `K` / `X` / Right Click |
 | Hyperion Super Beam (Enhanced) | `U` / `E` / `Q` / `F` |
 | Pause / Mute / Debug Overlay | `P` (or `Esc`) / `M` / `F2` |
+
+### Gamepad (Standard Layout)
+
+| Action | Button / Stick |
+| --- | --- |
+| Move | Left Stick / D-Pad |
+| Jump / Hold Airborne to Fly | `A` / `Cross` |
+| Dedicated Jetpack Hold | `LB` (`L1`) / `LT` (`L2`) |
+| Drop Through One-Way Ledges | Down + `A` / `Cross` |
+| Shoot Blaster | `X` / `Square` / `RT` (`R2`) |
+| Energy Blade Melee | `B` / `Circle` |
+| Hyperion Super Beam (Enhanced) | `Y` / `Triangle` / `RB` (`R1`) |
+| Pause / Resume | `Start` / `Options` |
+| Mute (in-game) / Restart (paused) | `Back` / `Select` |
+| Confirm (menus) | `Start` or `A` / `Cross` |
 
 ## Local Development
 

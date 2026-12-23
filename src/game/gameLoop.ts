@@ -272,12 +272,13 @@ export class SpaceHunterGame {
     if (inp.debugPressed) {
       this.debugOverlay = !this.debugOverlay;
     }
-    if (inp.pausePressed && (this.mode === 'playing' || this.mode === 'paused')) {
-      this.togglePause();
-      return;
-    }
 
     if (this.mode === 'title') {
+      if (inp.confirmPressed) {
+        this.input.consumeJumpBuffer();
+        this.startGame();
+        return;
+      }
       // Gentle living castle showcase behind title overlay
       this.camera.update(dt, 310 + Math.sin(this.totalTime * 0.25) * 90, GROUND_Y, 1);
       this.player.animName = 'idle';
@@ -285,10 +286,40 @@ export class SpaceHunterGame {
       return;
     }
 
-    if (this.mode !== 'playing') {
+    if (this.mode === 'paused') {
+      if (inp.restartPressed) {
+        this.input.consumeJumpBuffer();
+        this.startGame();
+        return;
+      }
+      if (inp.pausePressed || inp.confirmPressed || inp.meleePressed) {
+        this.input.consumeJumpBuffer();
+        this.togglePause();
+        return;
+      }
       this.particles.update(dt);
       this.flashAlpha = Math.max(0, this.flashAlpha - dt * 1.8);
       return;
+    }
+
+    if (this.mode === 'gameover' || this.mode === 'stageclear') {
+      if (inp.confirmPressed) {
+        this.input.consumeJumpBuffer();
+        this.startGame();
+        return;
+      }
+      this.particles.update(dt);
+      this.flashAlpha = Math.max(0, this.flashAlpha - dt * 1.8);
+      return;
+    }
+
+    if (inp.pausePressed) {
+      this.togglePause();
+      return;
+    }
+
+    if (inp.restartPressed) {
+      this.toggleMute();
     }
 
     // Brief dramatic hitstop on transformation / beam burst
@@ -324,6 +355,7 @@ export class SpaceHunterGame {
         this.camera.addShake(0.65);
         this.flashAlpha = 0.34;
         this.lastKilledByBeam = 0;
+        this.input.rumble(520, 0.85, 0.65);
       },
     );
 
@@ -382,6 +414,7 @@ export class SpaceHunterGame {
     this.hitstopTimer = 0.08;
     this.flashAlpha = 0.58;
     this.camera.addShake(0.75);
+    this.input.rumble(320, 0.75, 0.55);
     // Knock back nearby enemies dramatically during golden transformation shockwave
     for (const e of this.enemies.enemies) {
       if (e.dead || e.removed) continue;
@@ -452,6 +485,7 @@ export class SpaceHunterGame {
       }
       this.particles.spawnBurst(muzzle.x, muzzle.y, 6, '#ffd966', 90, 240, 3.8, 0, 0.16);
       this.camera.addShake(0.08);
+      this.input.rumble(45, 0.12, 0.25);
     }
   }
 
@@ -655,6 +689,7 @@ export class SpaceHunterGame {
           const knockDir = pr.vx >= 0 ? 1 : -1;
           if (this.player.damage(pr.damage, knockDir, this.sound, this.particles)) {
             this.camera.addShake(0.32);
+            this.input.rumble(150, 0.55, 0.35);
           }
           this.projectiles.list.splice(i, 1);
         }
@@ -672,6 +707,7 @@ export class SpaceHunterGame {
         const knockDir = this.player.x >= e.x ? 1 : -1;
         if (this.player.damage(def.contactDamage, knockDir, this.sound, this.particles)) {
           this.camera.addShake(0.34);
+          this.input.rumble(150, 0.55, 0.35);
         }
       }
     }
@@ -771,6 +807,9 @@ export class SpaceHunterGame {
       debugOverlay: this.debugOverlay,
       transforming: this.player.transformTimer > 0,
       elapsedSeconds: this.elapsedSeconds,
+      controlScheme: this.input.getControlScheme(),
+      gamepadConnected: this.input.isGamepadConnected(),
+      gamepadName: this.input.getGamepadName(),
     };
   }
 

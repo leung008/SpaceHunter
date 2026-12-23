@@ -145,8 +145,9 @@ export class HudRenderer {
 
       ctx.font = '700 11px system-ui, sans-serif';
       ctx.fillStyle = ready ? '#fff3a8' : '#d6b66f';
+      const beamKey = snap.controlScheme === 'gamepad' ? 'BEAM [Y/RB]' : 'BEAM [U/E]';
       ctx.fillText(
-        snap.superActive ? 'FIRING!' : ready ? 'BEAM [U/E]' : `BEAM ${Math.floor(snap.superCharge)}%`,
+        snap.superActive ? 'FIRING!' : ready ? beamKey : `BEAM ${Math.floor(snap.superCharge)}%`,
         barX + superW + 8,
         101,
       );
@@ -161,7 +162,7 @@ export class HudRenderer {
     ctx.strokeStyle = 'rgba(130, 146, 170, 0.48)';
     ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.roundRect(viewW - 266, 16, 248, 72, 6);
+    ctx.roundRect(viewW - 284, 16, 266, 72, 6);
     ctx.fill();
     ctx.stroke();
 
@@ -175,15 +176,21 @@ export class HudRenderer {
     ctx.fillText(`SCORE ${snap.score.toLocaleString()}`, viewW - 32, 60);
     ctx.font = '600 11px system-ui, sans-serif';
     ctx.fillStyle = '#9aa8bf';
-    ctx.fillText(`KILLS ${snap.kills}  ·  ${snap.muted ? 'MUTED [M]' : 'AUDIO [M]'}  ·  F2 DEBUG`, viewW - 32, 78);
+    const padTag = snap.gamepadConnected ? '  ·  PAD' : '';
+    ctx.fillText(`KILLS ${snap.kills}  ·  ${snap.muted ? 'MUTED [M]' : 'AUDIO [M]'}${padTag}  ·  F2`, viewW - 32, 78);
 
-    // Compact bottom-right control legend strip
+    // Compact bottom-center control legend strip
     ctx.textAlign = 'center';
     ctx.font = '500 11px system-ui, sans-serif';
-    ctx.fillStyle = 'rgba(218, 226, 240, 0.62)';
-    const controls = enhanced
-      ? 'A/D Move  ·  Space/W Jump (Hold to Fly)  ·  J/Click Shoot  ·  K/R-Click Blade  ·  U/E/F SUPER BEAM  ·  P Pause'
-      : 'A/D Move  ·  Space/W Jump (Hold to Fly)  ·  Shift Jet  ·  J/Click Shoot  ·  K/R-Click Blade  ·  P Pause';
+    ctx.fillStyle = 'rgba(218, 226, 240, 0.68)';
+    const controls =
+      snap.controlScheme === 'gamepad'
+        ? enhanced
+          ? 'L-Stick/D-Pad Move  ·  A Jump (Hold Fly)  ·  LT/LB Jet  ·  X/RT Shoot  ·  B Blade  ·  Y/RB SUPER BEAM  ·  Start Pause'
+          : 'L-Stick/D-Pad Move  ·  A Jump (Hold Fly)  ·  LT/LB Jet  ·  X/RT Shoot  ·  B Blade  ·  Start Pause'
+        : enhanced
+          ? 'A/D Move  ·  Space/W Jump (Hold to Fly)  ·  J/Click Shoot  ·  K/R-Click Blade  ·  U/E/F SUPER BEAM  ·  P Pause'
+          : 'A/D Move  ·  Space/W Jump (Hold to Fly)  ·  Shift Jet  ·  J/Click Shoot  ·  K/R-Click Blade  ·  P Pause';
     ctx.fillText(controls, viewW / 2, viewH - 12);
 
     // Boss HP Bar at bottom-center when fighting Dread Archon

@@ -7,7 +7,7 @@
     <title>SpaceHunter — Stage 1: Moonlit Ramparts</title>
     <meta
       name="description"
-      content="A gothic Castlevania-style 2D action platformer featuring Normal and Enhanced Armor forms, jetpack flight, random power-up drops, and a screen-clearing Super Beam."
+      content="A gothic Castlevania-style 2D action platformer featuring Normal and Enhanced Armor forms, jetpack flight, random power-up drops, gamepad support, and a screen-clearing Super Beam."
     />
   </head>
   <body>
@@ -20,42 +20,86 @@
           aria-label="SpaceHunter Stage 1 playable canvas"
         ></canvas>
 
-        <!-- Title Overlay -->
-        <div class="overlay" id="title-overlay" role="dialog" aria-labelledby="game-title">
-          <div class="panel title-panel">
-            <p class="eyebrow">STAGE 1 · DIRECTION PROTOTYPE</p>
-            <h1 id="game-title">SPACEHUNTER</h1>
-            <p class="subtitle">Moonlit Ramparts</p>
+        <!-- Full-bleed Title Overlay keeping centered hero artwork unobstructed -->
+        <div class="overlay title-overlay" id="title-overlay" role="dialog" aria-labelledby="game-title">
+          <img
+            src="./assets/title_screen.jpeg"
+            alt="SpaceHunter hovering with golden energy blade and blaster inside gothic ruins"
+            fetchpriority="high"
+            width="2000"
+            height="1125"
+            class="title-art"
+          />
+          <div class="title-scrim" aria-hidden="true"></div>
 
-            <div class="armor-compare">
-              <div class="armor-card normal-card">
-                <img src="./assets/sprites/player_normal.png" alt="" class="armor-thumb hidden" id="thumb-normal" />
-                <div>
+          <div class="title-chrome">
+            <header class="title-header">
+              <p class="eyebrow gold-text">STAGE 1 · MOONLIT RAMPARTS</p>
+              <h1 id="game-title">SPACEHUNTER</h1>
+            </header>
+
+            <footer class="title-footer">
+              <p class="input-status" id="gamepad-status">Keyboard · Mouse · Gamepad Supported</p>
+              <div class="actions">
+                <button type="button" id="btn-play" class="btn-primary">PLAY STAGE 1</button>
+                <button type="button" id="btn-controls-toggle" class="btn-secondary" aria-expanded="false" aria-controls="controls-panel">
+                  Controls
+                </button>
+                <button type="button" id="btn-mute-title" class="btn-secondary">Audio: On</button>
+              </div>
+              <p class="quick-controls" id="title-quick-controls">
+                <kbd>A</kbd>/<kbd>D</kbd> Move · <kbd>Space</kbd> Jump / Fly · <kbd>J</kbd>/<kbd>Click</kbd> Shoot · <kbd>K</kbd>/<kbd>R-Click</kbd> Blade · <kbd>U</kbd>/<kbd>E</kbd>/<kbd>F</kbd> Super Beam
+              </p>
+            </footer>
+          </div>
+
+          <!-- Dismissible Controls & Armor Drawer -->
+          <div class="controls-modal hidden" id="controls-panel" role="region" aria-label="Controls and armor forms">
+            <div class="panel controls-panel-card">
+              <div class="controls-panel-header">
+                <h2>CONTROLS &amp; ARMOR</h2>
+                <button type="button" id="btn-controls-close" class="btn-secondary btn-compact" aria-label="Close controls">Close</button>
+              </div>
+
+              <div class="armor-compare">
+                <div class="armor-card normal-card">
                   <strong>Normal Armor</strong>
-                  <span>Cyan blaster, energy blade, jump &amp; short-term flight</span>
+                  <span>Cyan blaster, energy blade, jump &amp; short-term flight (1.35s)</span>
                 </div>
-              </div>
-              <div class="armor-card enhanced-card">
-                <img src="./assets/sprites/player_enhanced.png" alt="" class="armor-thumb hidden" id="thumb-enhanced" />
-                <div>
+                <div class="armor-card enhanced-card">
                   <strong>Enhanced Armor (3 Cores)</strong>
-                  <span>Heavy golden lance, 2.5× flight time &amp; Super Beam</span>
+                  <span>Heavy golden lance, 2.5× flight time (3.4s) &amp; Super Beam</span>
                 </div>
               </div>
-            </div>
 
-            <div class="controls-grid" aria-label="Keyboard controls">
-              <span><kbd>A</kbd> / <kbd>D</kbd> Move</span>
-              <span><kbd>Space</kbd> / <kbd>W</kbd> Jump &amp; Hold to Fly</span>
-              <span><kbd>J</kbd> / <kbd>Click</kbd> Shoot</span>
-              <span><kbd>K</kbd> / <kbd>R-Click</kbd> Blade</span>
-              <span><kbd>U</kbd> / <kbd>E</kbd> / <kbd>F</kbd> Super Beam</span>
-              <span><kbd>F2</kbd> Hitbox / Monster IDs</span>
-            </div>
-
-            <div class="actions">
-              <button type="button" id="btn-play" class="btn-primary">PLAY STAGE 1</button>
-              <button type="button" id="btn-mute-title" class="btn-secondary">Audio: On</button>
+              <div class="controls-tables">
+                <div class="controls-col">
+                  <h3>Keyboard / Mouse</h3>
+                  <ul>
+                    <li><span>Move</span><span><kbd>A</kbd>/<kbd>D</kbd> or <kbd>←</kbd>/<kbd>→</kbd></span></li>
+                    <li><span>Jump / Hold Fly</span><span><kbd>Space</kbd> / <kbd>W</kbd> / <kbd>↑</kbd></span></li>
+                    <li><span>Dedicated Jet</span><span><kbd>Shift</kbd> / <kbd>L</kbd></span></li>
+                    <li><span>Drop Ledge</span><span><kbd>S</kbd>/<kbd>↓</kbd> + Jump</span></li>
+                    <li><span>Shoot</span><span><kbd>J</kbd> / <kbd>Z</kbd> / Left Click</span></li>
+                    <li><span>Energy Blade</span><span><kbd>K</kbd> / <kbd>X</kbd> / Right Click</span></li>
+                    <li><span>Super Beam</span><span><kbd>U</kbd> / <kbd>E</kbd> / <kbd>Q</kbd> / <kbd>F</kbd></span></li>
+                    <li><span>Pause / Mute / Debug</span><span><kbd>P</kbd> / <kbd>M</kbd> / <kbd>F2</kbd></span></li>
+                  </ul>
+                </div>
+                <div class="controls-col">
+                  <h3>Gamepad (Standard)</h3>
+                  <ul>
+                    <li><span>Move</span><span>L-Stick / D-Pad</span></li>
+                    <li><span>Jump / Hold Fly</span><span>A / Cross</span></li>
+                    <li><span>Dedicated Jet</span><span>LB (L1) / LT (L2)</span></li>
+                    <li><span>Drop Ledge</span><span>Down + A / Cross</span></li>
+                    <li><span>Shoot</span><span>X / Square / RT (R2)</span></li>
+                    <li><span>Energy Blade</span><span>B / Circle</span></li>
+                    <li><span>Super Beam</span><span>Y / Triangle / RB (R1)</span></li>
+                    <li><span>Pause / Mute / Confirm</span><span>Start / Select / A</span></li>
+                  </ul>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -69,6 +113,7 @@
               <button type="button" id="btn-resume" class="btn-primary">RESUME</button>
               <button type="button" id="btn-restart-pause" class="btn-secondary">Restart</button>
             </div>
+            <p class="overlay-hint hidden" id="pause-hint">Press START or A to resume · SELECT to restart</p>
           </div>
         </div>
 
@@ -80,6 +125,7 @@
             <div class="actions">
               <button type="button" id="btn-retry" class="btn-primary">TRY AGAIN</button>
             </div>
+            <p class="overlay-hint hidden" id="gameover-hint">Press START or A to retry</p>
           </div>
         </div>
 
@@ -92,6 +138,7 @@
             <div class="actions">
               <button type="button" id="btn-play-again" class="btn-primary">PLAY AGAIN</button>
             </div>
+            <p class="overlay-hint hidden" id="clear-hint">Press START or A to play again</p>
           </div>
         </div>
 

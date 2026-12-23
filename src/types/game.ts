@@ -1,5 +1,7 @@
 export type ArmorForm = 'normal' | 'enhanced';
 
+export type ControlScheme = 'keyboard' | 'gamepad';
+
 export type PlayerAnimName = 'idle' | 'run' | 'jump' | 'fly' | 'melee' | 'shoot';
 
 export type EnemyAnimState = 'idle' | 'move' | 'attack' | 'hurt' | 'death';
@@ -237,4 +239,7 @@ export interface HudSnapshot {
   debugOverlay: boolean;
   transforming: boolean;
   elapsedSeconds: number;
+  controlScheme: ControlScheme;
+  gamepadConnected: boolean;
+  gamepadName: string;
 }
