@@ -55,12 +55,13 @@ npm run build
 npm run preview
 ```
 
-To re-extract character atlases from `assets_raw/`:
+To re-extract character or monster atlases from `assets_raw/`:
 
 ```bash
 npm run extract-sprites
+npm run extract-monsters
 ```
 
-## Adding Monster Sprite Sheets
+## Monster Sprite Sheet Mapping
 
-Stage 1 uses plug-and-play monster texture mapping slots in `src/data/monsterDefs.ts` so upcoming monster sheets drop in without changing gameplay code. See [MONSTER_SHEET_GUIDE.md](MONSTER_SHEET_GUIDE.md) for the exact format and press `F2` in-game to inspect hitboxes, foot anchors, and monster state IDs.
+All 5 Stage 1 monsters (`ghoul_stalker`, `crimson_bat`, `bone_knight`, `gargoyle_lancer`, and 2-phase Boss `dread_archon`) are texture-mapped from `assets_raw/Monster_Sheet.jpeg` into `public/assets/sprites/monsters/stage1_monsters.png`. See [MONSTER_SHEET_GUIDE.md](MONSTER_SHEET_GUIDE.md) and press `F2` in-game to inspect hitboxes, foot anchors, and active `animState` labels.

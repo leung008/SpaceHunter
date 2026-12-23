@@ -14,8 +14,12 @@ export function drawEnemy(
   time: number,
 ): void {
   const def = MONSTER_DEFS[enemy.type];
+  const deathDuration = def.isBoss ? 1.4 : 0.62;
+  const fadeStart = deathDuration * 0.6;
   const fadeAlpha = enemy.dead
-    ? Math.max(0, 1 - enemy.deathTimer / (def.isBoss ? 1.4 : 0.42))
+    ? enemy.deathTimer <= fadeStart
+      ? 1
+      : Math.max(0, 1 - (enemy.deathTimer - fadeStart) / (deathDuration - fadeStart))
     : enemy.teleportAlpha;
 
   if (fadeAlpha <= 0.01) return;
@@ -32,11 +36,19 @@ export function drawEnemy(
     ctx.fill();
   }
 
-  // Try mapped external sprite sheet first
+  // Try mapped external sprite sheet first (with Phase 2 override for bosses)
   const mappedSheet = assets.monsterSheets[enemy.type];
   const mapping = def.spriteMapping;
+  const activeAnimSet =
+    enemy.phase === 2 && mapping?.phase2Animations
+      ? mapping.phase2Animations
+      : mapping?.animations;
   const mappedAnim =
-    mapping?.animations[enemy.animState] ?? mapping?.animations.idle ?? mapping?.animations.move;
+    activeAnimSet?.[enemy.animState] ??
+    mapping?.animations[enemy.animState] ??
+    activeAnimSet?.idle ??
+    mapping?.animations.idle ??
+    mapping?.animations.move;
 
   if (mappedSheet && mapping && mappedAnim && mappedAnim.frames.length > 0) {
     const frameIndex = mappedAnim.loop

@@ -83,6 +83,17 @@ export interface MonsterSpriteMapping {
       }
     >
   >;
+  /** Optional Phase 2 / enraged animation override (used by Bosses like Dread Archon). */
+  phase2Animations?: Partial<
+    Record<
+      EnemyAnimState,
+      {
+        fps: number;
+        loop: boolean;
+        frames: MonsterSpriteFrame[];
+      }
+    >
+  >;
 }
 
 export interface MonsterDef {

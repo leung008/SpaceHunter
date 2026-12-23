@@ -1,0 +1,711 @@
+{
+  "ghoul_stalker": {
+    "sheetUrl": "./assets/sprites/monsters/stage1_monsters.png",
+    "scale": 0.72,
+    "defaultFacingRight": true,
+    "animations": {
+      "idle": {
+        "fps": 4,
+        "loop": true,
+        "frames": [
+          {
+            "x": 393,
+            "y": 511,
+            "w": 103,
+            "h": 128,
+            "anchorX": 48.0,
+            "anchorY": 123
+          },
+          {
+            "x": 500,
+            "y": 511,
+            "w": 104,
+            "h": 122,
+            "anchorX": 47.0,
+            "anchorY": 117
+          }
+        ]
+      },
+      "move": {
+        "fps": 9,
+        "loop": true,
+        "frames": [
+          {
+            "x": 133,
+            "y": 754,
+            "w": 130,
+            "h": 91,
+            "anchorX": 51.0,
+            "anchorY": 87
+          },
+          {
+            "x": 1079,
+            "y": 644,
+            "w": 143,
+            "h": 92,
+            "anchorX": 66.0,
+            "anchorY": 89
+          },
+          {
+            "x": 1226,
+            "y": 644,
+            "w": 168,
+            "h": 92,
+            "anchorX": 68.0,
+            "anchorY": 87
+          },
+          {
+            "x": 676,
+            "y": 644,
+            "w": 155,
+            "h": 103,
+            "anchorX": 69.0,
+            "anchorY": 98
+          }
+        ]
+      },
+      "attack": {
+        "fps": 10,
+        "loop": false,
+        "frames": [
+          {
+            "x": 4,
+            "y": 511,
+            "w": 140,
+            "h": 129,
+            "anchorX": 70.0,
+            "anchorY": 124
+          },
+          {
+            "x": 943,
+            "y": 369,
+            "w": 153,
+            "h": 130,
+            "anchorX": 83.0,
+            "anchorY": 125
+          },
+          {
+            "x": 1411,
+            "y": 511,
+            "w": 132,
+            "h": 106,
+            "anchorX": 64.0,
+            "anchorY": 101
+          }
+        ]
+      },
+      "death": {
+        "fps": 6,
+        "loop": false,
+        "frames": [
+          {
+            "x": 996,
+            "y": 754,
+            "w": 148,
+            "h": 80,
+            "anchorX": 76.0,
+            "anchorY": 75
+          },
+          {
+            "x": 267,
+            "y": 754,
+            "w": 136,
+            "h": 90,
+            "anchorX": 76.0,
+            "anchorY": 85
+          },
+          {
+            "x": 1154,
+            "y": 511,
+            "w": 131,
+            "h": 110,
+            "anchorX": 67.0,
+            "anchorY": 106
+          }
+        ]
+      }
+    }
+  },
+  "crimson_bat": {
+    "sheetUrl": "./assets/sprites/monsters/stage1_monsters.png",
+    "scale": 0.56,
+    "defaultFacingRight": true,
+    "animations": {
+      "idle": {
+        "fps": 6,
+        "loop": true,
+        "frames": [
+          {
+            "x": 558,
+            "y": 754,
+            "w": 154,
+            "h": 86,
+            "anchorX": 75.0,
+            "anchorY": 90.9
+          },
+          {
+            "x": 864,
+            "y": 754,
+            "w": 128,
+            "h": 81,
+            "anchorX": 58.0,
+            "anchorY": 96.9
+          }
+        ]
+      },
+      "move": {
+        "fps": 11,
+        "loop": true,
+        "frames": [
+          {
+            "x": 407,
+            "y": 754,
+            "w": 147,
+            "h": 90,
+            "anchorX": 72.0,
+            "anchorY": 95.9
+          },
+          {
+            "x": 1398,
+            "y": 644,
+            "w": 147,
+            "h": 92,
+            "anchorX": 70.0,
+            "anchorY": 97.9
+          },
+          {
+            "x": 957,
+            "y": 644,
+            "w": 118,
+            "h": 102,
+            "anchorX": 65.0,
+            "anchorY": 105.9
+          },
+          {
+            "x": 835,
+            "y": 644,
+            "w": 118,
+            "h": 103,
+            "anchorX": 63.0,
+            "anchorY": 106.9
+          }
+        ]
+      },
+      "attack": {
+        "fps": 11,
+        "loop": false,
+        "frames": [
+          {
+            "x": 257,
+            "y": 644,
+            "w": 148,
+            "h": 105,
+            "anchorX": 70.0,
+            "anchorY": 104.9
+          },
+          {
+            "x": 739,
+            "y": 511,
+            "w": 142,
+            "h": 113,
+            "anchorX": 77.0,
+            "anchorY": 113.9
+          },
+          {
+            "x": 885,
+            "y": 511,
+            "w": 115,
+            "h": 113,
+            "anchorX": 68.0,
+            "anchorY": 110.9
+          }
+        ]
+      },
+      "death": {
+        "fps": 6,
+        "loop": false,
+        "frames": [
+          {
+            "x": 716,
+            "y": 754,
+            "w": 144,
+            "h": 84,
+            "anchorX": 52.0,
+            "anchorY": 96.9
+          },
+          {
+            "x": 409,
+            "y": 644,
+            "w": 121,
+            "h": 105,
+            "anchorX": 63.0,
+            "anchorY": 123.9
+          },
+          {
+            "x": 1289,
+            "y": 511,
+            "w": 118,
+            "h": 109,
+            "anchorX": 60.0,
+            "anchorY": 124.9
+          }
+        ]
+      }
+    }
+  },
+  "bone_knight": {
+    "sheetUrl": "./assets/sprites/monsters/stage1_monsters.png",
+    "scale": 0.76,
+    "defaultFacingRight": true,
+    "animations": {
+      "idle": {
+        "fps": 4,
+        "loop": true,
+        "frames": [
+          {
+            "x": 298,
+            "y": 196,
+            "w": 110,
+            "h": 155,
+            "anchorX": 57.0,
+            "anchorY": 152
+          },
+          {
+            "x": 574,
+            "y": 196,
+            "w": 111,
+            "h": 154,
+            "anchorX": 52.0,
+            "anchorY": 151
+          }
+        ]
+      },
+      "move": {
+        "fps": 9,
+        "loop": true,
+        "frames": [
+          {
+            "x": 1293,
+            "y": 196,
+            "w": 155,
+            "h": 138,
+            "anchorX": 56.0,
+            "anchorY": 134
+          },
+          {
+            "x": 304,
+            "y": 369,
+            "w": 158,
+            "h": 135,
+            "anchorX": 54.0,
+            "anchorY": 130
+          },
+          {
+            "x": 466,
+            "y": 369,
+            "w": 165,
+            "h": 134,
+            "anchorX": 56.0,
+            "anchorY": 129
+          },
+          {
+            "x": 635,
+            "y": 369,
+            "w": 161,
+            "h": 134,
+            "anchorX": 56.0,
+            "anchorY": 131
+          }
+        ]
+      },
+      "attack": {
+        "fps": 8,
+        "loop": false,
+        "frames": [
+          {
+            "x": 412,
+            "y": 196,
+            "w": 158,
+            "h": 155,
+            "anchorX": 91.0,
+            "anchorY": 152
+          },
+          {
+            "x": 689,
+            "y": 196,
+            "w": 164,
+            "h": 149,
+            "anchorX": 85.0,
+            "anchorY": 144
+          },
+          {
+            "x": 148,
+            "y": 511,
+            "w": 241,
+            "h": 129,
+            "anchorX": 68.0,
+            "anchorY": 124
+          }
+        ]
+      },
+      "death": {
+        "fps": 6,
+        "loop": false,
+        "frames": [
+          {
+            "x": 1004,
+            "y": 511,
+            "w": 146,
+            "h": 112,
+            "anchorX": 76.0,
+            "anchorY": 107
+          },
+          {
+            "x": 534,
+            "y": 644,
+            "w": 138,
+            "h": 104,
+            "anchorX": 62.0,
+            "anchorY": 99
+          },
+          {
+            "x": 4,
+            "y": 644,
+            "w": 119,
+            "h": 106,
+            "anchorX": 59.0,
+            "anchorY": 103
+          }
+        ]
+      }
+    }
+  },
+  "gargoyle_lancer": {
+    "sheetUrl": "./assets/sprites/monsters/stage1_monsters.png",
+    "scale": 0.74,
+    "defaultFacingRight": true,
+    "animations": {
+      "idle": {
+        "fps": 3,
+        "loop": true,
+        "frames": [
+          {
+            "x": 1100,
+            "y": 369,
+            "w": 115,
+            "h": 130,
+            "anchorX": 52.0,
+            "anchorY": 125
+          },
+          {
+            "x": 1219,
+            "y": 369,
+            "w": 112,
+            "h": 130,
+            "anchorX": 56.0,
+            "anchorY": 125
+          }
+        ]
+      },
+      "move": {
+        "fps": 8,
+        "loop": true,
+        "frames": [
+          {
+            "x": 800,
+            "y": 369,
+            "w": 139,
+            "h": 131,
+            "anchorX": 87.0,
+            "anchorY": 116.9
+          },
+          {
+            "x": 1335,
+            "y": 369,
+            "w": 137,
+            "h": 130,
+            "anchorX": 84.0,
+            "anchorY": 115.9
+          },
+          {
+            "x": 995,
+            "y": 196,
+            "w": 154,
+            "h": 142,
+            "anchorX": 82.0,
+            "anchorY": 124.9
+          }
+        ]
+      },
+      "attack": {
+        "fps": 10,
+        "loop": false,
+        "frames": [
+          {
+            "x": 4,
+            "y": 369,
+            "w": 148,
+            "h": 138,
+            "anchorX": 71.0,
+            "anchorY": 131.9
+          },
+          {
+            "x": 156,
+            "y": 369,
+            "w": 144,
+            "h": 137,
+            "anchorX": 74.0,
+            "anchorY": 129.9
+          },
+          {
+            "x": 1153,
+            "y": 196,
+            "w": 136,
+            "h": 142,
+            "anchorX": 71.0,
+            "anchorY": 135.9
+          },
+          {
+            "x": 857,
+            "y": 196,
+            "w": 134,
+            "h": 144,
+            "anchorX": 74.0,
+            "anchorY": 138.9
+          }
+        ]
+      },
+      "death": {
+        "fps": 6,
+        "loop": false,
+        "frames": [
+          {
+            "x": 4,
+            "y": 754,
+            "w": 125,
+            "h": 92,
+            "anchorX": 60.0,
+            "anchorY": 87
+          },
+          {
+            "x": 608,
+            "y": 511,
+            "w": 127,
+            "h": 116,
+            "anchorX": 68.0,
+            "anchorY": 111
+          },
+          {
+            "x": 127,
+            "y": 644,
+            "w": 126,
+            "h": 106,
+            "anchorX": 64.0,
+            "anchorY": 102
+          }
+        ]
+      }
+    }
+  },
+  "dread_archon": {
+    "sheetUrl": "./assets/sprites/monsters/stage1_monsters.png",
+    "scale": 0.95,
+    "defaultFacingRight": true,
+    "animations": {
+      "idle": {
+        "fps": 4,
+        "loop": true,
+        "frames": [
+          {
+            "x": 575,
+            "y": 4,
+            "w": 126,
+            "h": 182,
+            "anchorX": 65.0,
+            "anchorY": 179
+          },
+          {
+            "x": 705,
+            "y": 4,
+            "w": 124,
+            "h": 181,
+            "anchorX": 64.0,
+            "anchorY": 178
+          }
+        ]
+      },
+      "move": {
+        "fps": 6,
+        "loop": true,
+        "frames": [
+          {
+            "x": 1194,
+            "y": 4,
+            "w": 136,
+            "h": 178,
+            "anchorX": 74.0,
+            "anchorY": 174
+          },
+          {
+            "x": 1011,
+            "y": 4,
+            "w": 179,
+            "h": 180,
+            "anchorX": 74.0,
+            "anchorY": 176
+          }
+        ]
+      },
+      "attack": {
+        "fps": 8,
+        "loop": false,
+        "frames": [
+          {
+            "x": 404,
+            "y": 4,
+            "w": 167,
+            "h": 187,
+            "anchorX": 74.0,
+            "anchorY": 183
+          },
+          {
+            "x": 1334,
+            "y": 4,
+            "w": 247,
+            "h": 173,
+            "anchorX": 77.0,
+            "anchorY": 170
+          },
+          {
+            "x": 833,
+            "y": 4,
+            "w": 174,
+            "h": 181,
+            "anchorX": 88.0,
+            "anchorY": 178
+          },
+          {
+            "x": 126,
+            "y": 196,
+            "w": 168,
+            "h": 164,
+            "anchorX": 75.0,
+            "anchorY": 159
+          }
+        ]
+      },
+      "death": {
+        "fps": 4,
+        "loop": false,
+        "frames": [
+          {
+            "x": 4,
+            "y": 196,
+            "w": 118,
+            "h": 169,
+            "anchorX": 57.0,
+            "anchorY": 164
+          }
+        ]
+      }
+    },
+    "phase2Animations": {
+      "idle": {
+        "fps": 6,
+        "loop": true,
+        "frames": [
+          {
+            "x": 4,
+            "y": 4,
+            "w": 199,
+            "h": 188,
+            "anchorX": 104.0,
+            "anchorY": 185
+          },
+          {
+            "x": 207,
+            "y": 4,
+            "w": 193,
+            "h": 188,
+            "anchorX": 97.0,
+            "anchorY": 185
+          }
+        ]
+      },
+      "move": {
+        "fps": 6,
+        "loop": true,
+        "frames": [
+          {
+            "x": 4,
+            "y": 4,
+            "w": 199,
+            "h": 188,
+            "anchorX": 104.0,
+            "anchorY": 185
+          },
+          {
+            "x": 207,
+            "y": 4,
+            "w": 193,
+            "h": 188,
+            "anchorX": 97.0,
+            "anchorY": 185
+          }
+        ]
+      },
+      "attack": {
+        "fps": 9,
+        "loop": false,
+        "frames": [
+          {
+            "x": 833,
+            "y": 4,
+            "w": 174,
+            "h": 181,
+            "anchorX": 88.0,
+            "anchorY": 178
+          },
+          {
+            "x": 126,
+            "y": 196,
+            "w": 168,
+            "h": 164,
+            "anchorX": 75.0,
+            "anchorY": 159
+          },
+          {
+            "x": 404,
+            "y": 4,
+            "w": 167,
+            "h": 187,
+            "anchorX": 74.0,
+            "anchorY": 183
+          },
+          {
+            "x": 1334,
+            "y": 4,
+            "w": 247,
+            "h": 173,
+            "anchorX": 77.0,
+            "anchorY": 170
+          }
+        ]
+      },
+      "death": {
+        "fps": 4,
+        "loop": false,
+        "frames": [
+          {
+            "x": 4,
+            "y": 196,
+            "w": 118,
+            "h": 169,
+            "anchorX": 57.0,
+            "anchorY": 164
+          }
+        ]
+      }
+    }
+  }
+}

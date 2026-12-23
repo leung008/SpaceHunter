@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "extract-sprites": "python3 scripts/extract_sprites.py"
+    "extract-sprites": "python3 scripts/extract_sprites.py",
+    "extract-monsters": "python3 scripts/extract_monsters.py"
   },
   "devDependencies": {
     "typescript": "^5.7.3",

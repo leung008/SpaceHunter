@@ -2,8 +2,15 @@ import type { SoundEngine } from '../audio/soundEngine';
 import { MONSTER_DEFS } from '../data/monsterDefs';
 import type { ParticleSystem } from '../engine/particles';
 import { BOSS_ARENA_LEFT, BOSS_ARENA_RIGHT, GROUND_Y } from '../stage/stage1';
-import type { EnemySpawn, EnemyState, Rect } from '../types/game';
+import type { EnemyAnimState, EnemySpawn, EnemyState, Rect } from '../types/game';
 import type { ProjectileManager } from './projectiles';
+
+function setAnimState(e: EnemyState, next: EnemyAnimState): void {
+  if (e.animState !== next) {
+    e.animState = next;
+    e.animTime = 0;
+  }
+}
 
 export function getEnemyHitbox(e: EnemyState): Rect {
   const hb = MONSTER_DEFS[e.type].hitbox;
@@ -106,17 +113,17 @@ export class EnemyManager {
     if (def.isBoss && e.phase === 1 && e.hp > 0 && e.hp <= e.maxHp * 0.5) {
       e.phase = 2;
       sound.playBossRoar();
-      particles.spawnRing(e.x, e.y - 86, '#ff3b30', 260, 0.65);
-      particles.spawnText(e.x, e.y - 188, 'CRIMSON AWAKENING!', '#ff6259', 22, 1.3);
+      particles.spawnRing(e.x, e.y - 86, '#a855f7', 260, 0.65);
+      particles.spawnText(e.x, e.y - 188, 'ENRAGED PHASE II!', '#d8a6ff', 22, 1.3);
     }
 
     if (e.hp <= 0) {
       e.dead = true;
-      e.animState = 'death';
+      setAnimState(e, 'death');
       e.deathTimer = 0;
       sound.playEnemyDeath();
 
-      const burstColor = fromBeam ? '#ffdc61' : def.isBoss ? '#ff694a' : '#ff9c6e';
+      const burstColor = fromBeam ? '#ffdc61' : def.isBoss ? '#c084fc' : '#ff9c6e';
       particles.spawnBurst(
         e.x,
         e.y - def.hitbox.h * 0.5,
@@ -172,7 +179,7 @@ export class EnemyManager {
 
       if (e.dead) {
         e.deathTimer += dt;
-        const limit = e.type === 'dread_archon' ? 1.4 : 0.42;
+        const limit = e.type === 'dread_archon' ? 1.4 : 0.62;
         if (e.deathTimer >= limit) {
           e.removed = true;
         }
@@ -211,10 +218,10 @@ export class EnemyManager {
       e.facing = distX >= 0 ? 1 : -1;
       const spd = absDist < 95 ? 165 : 108;
       e.vx += (e.facing * spd - e.vx) * Math.min(1, dt * 8);
-      e.animState = absDist < 90 ? 'attack' : 'move';
+      setAnimState(e, absDist < 95 ? 'attack' : 'move');
     } else {
       e.vx += (e.facing * 72 - e.vx) * Math.min(1, dt * 5);
-      e.animState = 'move';
+      setAnimState(e, 'move');
       if (e.x <= e.patrolMinX) e.facing = 1;
       if (e.x >= e.patrolMaxX) e.facing = -1;
     }
@@ -242,10 +249,10 @@ export class EnemyManager {
       e.vy += ((dy / len) * spd - e.vy) * Math.min(1, dt * 3.2);
       e.x += e.vx * dt;
       e.y = Math.max(160, Math.min(GROUND_Y - 12, e.y + e.vy * dt));
-      e.animState = 'move';
+      setAnimState(e, absDist < 190 ? 'attack' : 'move');
     } else {
       e.y = e.baseY + Math.sin(time * 3.4 + e.id) * 18;
-      e.animState = 'idle';
+      setAnimState(e, 'idle');
     }
   }
 
@@ -262,7 +269,7 @@ export class EnemyManager {
     }
 
     if (e.telegraph > 0) {
-      e.animState = 'attack';
+      setAnimState(e, 'attack');
       e.vx *= Math.pow(0.05, dt);
       if (e.telegraph - dt <= 0) {
         // Throw spinning bone spear
@@ -286,19 +293,18 @@ export class EnemyManager {
     if (absDist < 540 && e.attackCooldown <= 0) {
       e.telegraph = 0.48;
       e.attackCooldown = 2.4 + Math.random() * 0.7;
-      e.animState = 'attack';
-      e.animTime = 0;
+      setAnimState(e, 'attack');
       return;
     }
 
     if (absDist < 420 && absDist > 150) {
       e.vx += (e.facing * 78 - e.vx) * Math.min(1, dt * 6);
-      e.animState = 'move';
+      setAnimState(e, 'move');
     } else {
       e.vx += (e.facing * 52 - e.vx) * Math.min(1, dt * 4);
       if (e.x <= e.patrolMinX) e.facing = 1;
       if (e.x >= e.patrolMaxX) e.facing = -1;
-      e.animState = 'move';
+      setAnimState(e, 'move');
     }
     e.x = Math.max(e.patrolMinX, Math.min(e.patrolMaxX, e.x + e.vx * dt));
     e.y = GROUND_Y;
@@ -313,10 +319,11 @@ export class EnemyManager {
     time: number,
   ): void {
     if (e.perched) {
+      setAnimState(e, 'idle');
       if (absDist < 460) {
         e.perched = false;
         e.awake = true;
-        e.animState = 'move';
+        setAnimState(e, 'move');
       }
       return;
     }
@@ -329,7 +336,7 @@ export class EnemyManager {
       e.stateTimer -= dt;
       e.x += e.vx * dt;
       e.y = Math.max(150, Math.min(GROUND_Y - 6, e.y + e.vy * dt));
-      e.animState = 'attack';
+      setAnimState(e, 'attack');
       return;
     }
 
@@ -341,6 +348,7 @@ export class EnemyManager {
       e.vy = (dy / d) * 240;
       e.stateTimer = 0.65;
       e.attackCooldown = 2.6;
+      setAnimState(e, 'attack');
       return;
     }
 
@@ -350,7 +358,7 @@ export class EnemyManager {
     e.vy += ((hoverY - e.y) * 2.2 - e.vy) * Math.min(1, dt * 3);
     e.x += Math.max(-180, Math.min(180, e.vx)) * dt;
     e.y = Math.max(170, Math.min(GROUND_Y - 60, e.y + Math.max(-150, Math.min(150, e.vy)) * dt));
-    e.animState = 'move';
+    setAnimState(e, 'move');
   }
 
   private updateBoss(
@@ -361,7 +369,7 @@ export class EnemyManager {
     particles: ParticleSystem,
   ): void {
     if (!e.awake) {
-      e.animState = 'idle';
+      setAnimState(e, 'idle');
       e.y = GROUND_Y;
       return;
     }
@@ -377,7 +385,7 @@ export class EnemyManager {
 
     if (e.telegraph > 0) {
       e.telegraph -= dt;
-      e.animState = 'attack';
+      setAnimState(e, 'attack');
       if (e.telegraph <= 0) {
         const pattern = e.attackIndex % 3;
         e.attackIndex++;
@@ -418,13 +426,13 @@ export class EnemyManager {
           }
         } else {
           // Mist Teleport to opposite side of arena + twin ground shockwaves
-          particles.spawnBurst(e.x, e.y - 80, 22, '#cf3c49', 80, 260, 5, -40, 0.45);
+          particles.spawnBurst(e.x, e.y - 80, 22, '#a855f7', 80, 260, 5, -40, 0.45);
           const toLeft = Math.abs(playerX - BOSS_ARENA_LEFT) > Math.abs(BOSS_ARENA_RIGHT - playerX);
           e.x = toLeft ? BOSS_ARENA_LEFT + 190 : BOSS_ARENA_RIGHT - 190;
           e.y = GROUND_Y;
           e.facing = playerX >= e.x ? 1 : -1;
           e.teleportAlpha = 0.2;
-          particles.spawnRing(e.x, e.y - 80, '#ff5952', 180, 0.42);
+          particles.spawnRing(e.x, e.y - 80, '#c084fc', 180, 0.42);
           for (const dir of [-1, 1]) {
             projectiles.spawn({
               owner: 'enemy',
@@ -455,8 +463,7 @@ export class EnemyManager {
 
     if (e.attackCooldown <= 0) {
       e.telegraph = p2 ? 0.42 : 0.56;
-      e.animState = 'attack';
-      e.animTime = 0;
+      setAnimState(e, 'attack');
       return;
     }
 
@@ -465,10 +472,10 @@ export class EnemyManager {
     const dx = playerX - e.x;
     if (Math.abs(dx) > desiredDist) {
       e.vx = Math.sign(dx) * (p2 ? 135 : 95);
-      e.animState = 'move';
+      setAnimState(e, 'move');
     } else {
       e.vx *= Math.pow(0.1, dt);
-      e.animState = 'idle';
+      setAnimState(e, 'idle');
     }
     e.x = Math.max(BOSS_ARENA_LEFT + 70, Math.min(BOSS_ARENA_RIGHT - 70, e.x + e.vx * dt));
     e.y = GROUND_Y;

@@ -1,26 +1,14 @@
-import type { EnemyTypeId, MonsterDef } from '../types/game';
+import type { EnemyTypeId, MonsterDef, MonsterSpriteMapping } from '../types/game';
+import monsterAtlasRaw from './monsterAtlas.json';
+
+const MONSTER_ATLAS = monsterAtlasRaw as Record<EnemyTypeId, MonsterSpriteMapping>;
 
 /**
  * Canonical monster definitions for SpaceHunter — Stage 1.
  *
- * To map your upcoming monster sprite sheet onto any monster:
- *   1. Place the transparent PNG atlas in `public/assets/sprites/monsters/`.
- *   2. Fill in `spriteMapping` on that monster entry below.
- *   3. Press F2 in-game to inspect hitboxes, foot anchors, and current `animState`.
- *
- * Example `spriteMapping`:
- *   spriteMapping: {
- *     sheetUrl: './assets/sprites/monsters/ghoul_stalker.png',
- *     scale: 0.72,
- *     defaultFacingRight: true,
- *     animations: {
- *       idle:   { fps: 6,  loop: true,  frames: [{ x: 0, y: 0, w: 96, h: 120, anchorX: 48, anchorY: 116 }] },
- *       move:   { fps: 10, loop: true,  frames: [{ x: 96, y: 0, w: 96, h: 120, anchorX: 48, anchorY: 116 }] },
- *       attack: { fps: 12, loop: false, frames: [{ x: 192, y: 0, w: 120, h: 120, anchorX: 48, anchorY: 116 }] },
- *       hurt:   { fps: 8,  loop: false, frames: [{ x: 312, y: 0, w: 96, h: 120, anchorX: 48, anchorY: 116 }] },
- *       death:  { fps: 10, loop: false, frames: [{ x: 408, y: 0, w: 110, h: 120, anchorX: 55, anchorY: 116 }] },
- *     },
- *   }
+ * All 5 monsters are texture-mapped from `assets_raw/Monster_Sheet.jpeg`
+ * into `public/assets/sprites/monsters/stage1_monsters.png` via `npm run extract-monsters`.
+ * Press F2 in-game to inspect hitboxes, foot anchors, and current `animState`.
  */
 export const MONSTER_DEFS: Record<EnemyTypeId, MonsterDef> = {
   ghoul_stalker: {
@@ -31,7 +19,7 @@ export const MONSTER_DEFS: Record<EnemyTypeId, MonsterDef> = {
     contactDamage: 12,
     scoreValue: 120,
     powerDropWeight: 1.0,
-    spriteMapping: null,
+    spriteMapping: MONSTER_ATLAS.ghoul_stalker,
   },
   crimson_bat: {
     id: 'crimson_bat',
@@ -41,7 +29,7 @@ export const MONSTER_DEFS: Record<EnemyTypeId, MonsterDef> = {
     contactDamage: 10,
     scoreValue: 100,
     powerDropWeight: 0.9,
-    spriteMapping: null,
+    spriteMapping: MONSTER_ATLAS.crimson_bat,
   },
   bone_knight: {
     id: 'bone_knight',
@@ -51,7 +39,7 @@ export const MONSTER_DEFS: Record<EnemyTypeId, MonsterDef> = {
     contactDamage: 18,
     scoreValue: 260,
     powerDropWeight: 1.35,
-    spriteMapping: null,
+    spriteMapping: MONSTER_ATLAS.bone_knight,
   },
   gargoyle_lancer: {
     id: 'gargoyle_lancer',
@@ -61,7 +49,7 @@ export const MONSTER_DEFS: Record<EnemyTypeId, MonsterDef> = {
     contactDamage: 16,
     scoreValue: 240,
     powerDropWeight: 1.25,
-    spriteMapping: null,
+    spriteMapping: MONSTER_ATLAS.gargoyle_lancer,
   },
   dread_archon: {
     id: 'dread_archon',
@@ -72,6 +60,6 @@ export const MONSTER_DEFS: Record<EnemyTypeId, MonsterDef> = {
     contactDamage: 24,
     scoreValue: 2500,
     powerDropWeight: 0,
-    spriteMapping: null,
+    spriteMapping: MONSTER_ATLAS.dread_archon,
   },
 };
