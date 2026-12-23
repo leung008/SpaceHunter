@@ -1,0 +1,49 @@
+# SpaceHunter — Stage 1: Moonlit Ramparts
+
+A gothic Castlevania-style 2D action-platformer built for the web with Vite, TypeScript, and HTML5 Canvas using custom Normal Armor and Enhanced Armor sprite sheets.
+
+**Play live on GitHub Pages:** https://leung008.github.io/SpaceHunter/
+
+## Armor Forms & Core Mechanics
+
+- **Normal Armor** — Red armor with cyan thrusters, cyan blaster, energy blade melee (slices enemy projectiles), jumping with coyote time and jump buffering, and **short-term jetpack flight (`1.35s`)**.
+- **Power-Up Drops & Evolution** — Defeated mobs randomly drop golden **Solar Armor Cores**. Collecting **3 cores** triggers a shockwave transformation into **Enhanced Armor** (`+35 HP`, knockback burst, fanfare).
+- **Enhanced Armor** — Golden winged armor with heavy piercing plasma lance + twin wing bolts, wider golden melee crescent, flight afterimages, **`3.40s` jetpack flight (~2.5× longer)**, and immediate **Super Beam** readiness.
+- **Hyperion Super Beam (`U` / `E` / `Q` / `F`)** — Fires a screen-spanning golden beam that obliterates all non-boss mobs in front of the character and deals sustained heavy damage to the Stage 1 boss (`Dread Archon`).
+
+## Controls
+
+| Action | Keys / Input |
+| --- | --- |
+| Move | `A` / `D` or `←` / `→` |
+| Jump / Hold Airborne to Fly | `Space` / `W` / `↑` / `C` |
+| Dedicated Jetpack Hold | `Shift` / `L` |
+| Drop Through One-Way Ledges | `S` / `↓` + Jump |
+| Shoot Blaster | `J` / `Z` / Left Click |
+| Energy Blade Melee | `K` / `X` / Right Click |
+| Hyperion Super Beam (Enhanced) | `U` / `E` / `Q` / `F` |
+| Pause / Mute / Debug Overlay | `P` (or `Esc`) / `M` / `F2` |
+
+## Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+To create a production build for static hosting (`dist/`):
+
+```bash
+npm run build
+npm run preview
+```
+
+To re-extract character atlases from `assets_raw/`:
+
+```bash
+npm run extract-sprites
+```
+
+## Adding Monster Sprite Sheets
+
+Stage 1 uses plug-and-play monster texture mapping slots in `src/data/monsterDefs.ts` so upcoming monster sheets drop in without changing gameplay code. See [MONSTER_SHEET_GUIDE.md](MONSTER_SHEET_GUIDE.md) for the exact format and press `F2` in-game to inspect hitboxes, foot anchors, and monster state IDs.

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1522'/%3E%3Cpolygon points='16,4 27,10 24,23 16,28 8,23 5,10' fill='%23452809' stroke='%23f2c14e' stroke-width='2'/%3E%3Cpolygon points='16,10 21,16 16,22 11,16' fill='%23ffe066'/%3E%3C/svg%3E" />
+    <title>SpaceHunter — Stage 1: Moonlit Ramparts</title>
+    <meta
+      name="description"
+      content="A gothic Castlevania-style 2D action platformer featuring Normal and Enhanced Armor forms, jetpack flight, random power-up drops, and a screen-clearing Super Beam."
+    />
+  </head>
+  <body>
+    <main class="shell" aria-label="SpaceHunter Game Stage 1">
+      <section class="game-viewport" id="game-viewport">
+        <canvas
+          id="game-canvas"
+          width="1280"
+          height="720"
+          aria-label="SpaceHunter Stage 1 playable canvas"
+        ></canvas>
+
+        <!-- Title Overlay -->
+        <div class="overlay" id="title-overlay" role="dialog" aria-labelledby="game-title">
+          <div class="panel title-panel">
+            <p class="eyebrow">STAGE 1 · DIRECTION PROTOTYPE</p>
+            <h1 id="game-title">SPACEHUNTER</h1>
+            <p class="subtitle">Moonlit Ramparts</p>
+
+            <div class="armor-compare">
+              <div class="armor-card normal-card">
+                <img src="./assets/sprites/player_normal.png" alt="" class="armor-thumb hidden" id="thumb-normal" />
+                <div>
+                  <strong>Normal Armor</strong>
+                  <span>Cyan blaster, energy blade, jump &amp; short-term flight</span>
+                </div>
+              </div>
+              <div class="armor-card enhanced-card">
+                <img src="./assets/sprites/player_enhanced.png" alt="" class="armor-thumb hidden" id="thumb-enhanced" />
+                <div>
+                  <strong>Enhanced Armor (3 Cores)</strong>
+                  <span>Heavy golden lance, 2.5× flight time &amp; Super Beam</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-grid" aria-label="Keyboard controls">
+              <span><kbd>A</kbd> / <kbd>D</kbd> Move</span>
+              <span><kbd>Space</kbd> / <kbd>W</kbd> Jump &amp; Hold to Fly</span>
+              <span><kbd>J</kbd> / <kbd>Click</kbd> Shoot</span>
+              <span><kbd>K</kbd> / <kbd>R-Click</kbd> Blade</span>
+              <span><kbd>U</kbd> / <kbd>E</kbd> / <kbd>F</kbd> Super Beam</span>
+              <span><kbd>F2</kbd> Hitbox / Monster IDs</span>
+            </div>
+
+            <div class="actions">
+              <button type="button" id="btn-play" class="btn-primary">PLAY STAGE 1</button>
+              <button type="button" id="btn-mute-title" class="btn-secondary">Audio: On</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pause Overlay -->
+        <div class="overlay hidden" id="pause-overlay" role="dialog" aria-labelledby="pause-title">
+          <div class="panel compact-panel">
+            <h2 id="pause-title">PAUSED</h2>
+            <p class="subtitle">Moonlit Ramparts</p>
+            <div class="actions">
+              <button type="button" id="btn-resume" class="btn-primary">RESUME</button>
+              <button type="button" id="btn-restart-pause" class="btn-secondary">Restart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game Over Overlay -->
+        <div class="overlay hidden" id="gameover-overlay" role="dialog" aria-labelledby="gameover-title">
+          <div class="panel compact-panel">
+            <h2 id="gameover-title" class="danger-heading">FALLEN</h2>
+            <p class="stat-line" id="gameover-stats">Score 0 · Kills 0</p>
+            <div class="actions">
+              <button type="button" id="btn-retry" class="btn-primary">TRY AGAIN</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage Clear Overlay -->
+        <div class="overlay hidden" id="clear-overlay" role="dialog" aria-labelledby="clear-title">
+          <div class="panel compact-panel">
+            <p class="eyebrow gold-text">DREAD ARCHON VANQUISHED</p>
+            <h2 id="clear-title" class="gold-heading">STAGE 1 CLEAR</h2>
+            <p class="stat-line" id="clear-stats">Score 0 · Kills 0 · 0:00</p>
+            <div class="actions">
+              <button type="button" id="btn-play-again" class="btn-primary">PLAY AGAIN</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coarse-pointer touch controls -->
+        <div class="touch-controls" id="touch-controls" aria-label="Touch controls">
+          <div class="touch-group">
+            <button type="button" data-action="left" aria-label="Move left">◀</button>
+            <button type="button" data-action="right" aria-label="Move right">▶</button>
+          </div>
+          <div class="touch-group">
+            <button type="button" data-action="super" class="touch-super" aria-label="Super beam">★</button>
+            <button type="button" data-action="melee" aria-label="Energy blade">⚔</button>
+            <button type="button" data-action="shoot" aria-label="Shoot blaster">●</button>
+            <button type="button" data-action="jump" aria-label="Jump or fly">▲</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
