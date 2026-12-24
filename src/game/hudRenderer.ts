@@ -17,17 +17,17 @@ export class HudRenderer {
 
     // Top-Left Castlevania Gothic HUD Panel
     ctx.save();
-    ctx.fillStyle = 'rgba(10, 14, 22, 0.78)';
+    ctx.fillStyle = 'rgba(10, 14, 22, 0.80)';
     ctx.strokeStyle = enhanced ? 'rgba(222, 178, 72, 0.85)' : 'rgba(130, 146, 170, 0.55)';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.roundRect(18, 16, enhanced ? 356 : 326, enhanced ? 116 : 94, 6);
+    ctx.roundRect(18, 16, enhanced ? 356 : 326, enhanced ? 136 : 94, 6);
     ctx.fill();
     ctx.stroke();
 
     // Armor Crest Emblem
     const crestX = 50;
-    const crestY = enhanced ? 62 : 56;
+    const crestY = enhanced ? 76 : 56;
     ctx.fillStyle = enhanced ? '#452809' : '#2a1116';
     ctx.strokeStyle = enhanced ? '#f2c14e' : '#cc4b4b';
     ctx.lineWidth = 2;
@@ -57,7 +57,7 @@ export class HudRenderer {
     ctx.fillStyle = enhanced ? '#ffd866' : '#e0e6f0';
     ctx.fillText(enhanced ? 'ENHANCED ARMOR' : 'NORMAL ARMOR', 82, 36);
 
-    // 3 Armor Core sockets next to label
+    // 3 Armor Core sockets next to label (or countdown badge when Enhanced)
     const socketStartX = enhanced ? 248 : 220;
     for (let i = 0; i < snap.coresNeeded; i++) {
       const sx = socketStartX + i * 24;
@@ -82,27 +82,47 @@ export class HudRenderer {
       ctx.stroke();
     }
 
-    // HP Bar with delayed white drain
+    // Discrete 3-Segment HP Cells with smooth white drain trail & 1-HP danger pulse
     const barX = 82;
-    const hpW = 200;
-    ctx.fillStyle = '#090c12';
-    ctx.fillRect(barX, 46, hpW, 14);
-    const delayRatio = Math.max(0, Math.min(1, snap.displayHp / snap.maxHp));
-    ctx.fillStyle = '#f2e8cf';
-    ctx.fillRect(barX, 46, hpW * delayRatio, 14);
-    const hpRatio = Math.max(0, Math.min(1, snap.hp / snap.maxHp));
-    const hpGrad = ctx.createLinearGradient(barX, 0, barX + hpW, 0);
-    hpGrad.addColorStop(0, '#a81e2c');
-    hpGrad.addColorStop(1, '#e84855');
-    ctx.fillStyle = hpGrad;
-    ctx.fillRect(barX, 46, hpW * hpRatio, 14);
-    ctx.strokeStyle = '#4e586b';
-    ctx.lineWidth = 1.2;
-    ctx.strokeRect(barX, 46, hpW, 14);
+    const cellW = 62;
+    const cellGap = 7;
+    const cellH = 14;
+    const lowHpPulse = snap.hp === 1 ? 0.72 + Math.sin(time * 10) * 0.28 : 1;
+
+    for (let i = 0; i < snap.maxHp; i++) {
+      const cx = barX + i * (cellW + cellGap);
+      ctx.fillStyle = '#090c12';
+      ctx.fillRect(cx, 46, cellW, cellH);
+
+      // Delayed white drain trail inside lost segment
+      const segDelay = Math.max(0, Math.min(1, snap.displayHp - i));
+      if (segDelay > 0.01) {
+        ctx.fillStyle = '#f2e8cf';
+        ctx.fillRect(cx, 46, cellW * segDelay, cellH);
+      }
+
+      if (i < snap.hp) {
+        ctx.save();
+        ctx.globalAlpha = lowHpPulse;
+        const hpGrad = ctx.createLinearGradient(cx, 46, cx + cellW, 60);
+        hpGrad.addColorStop(0, '#9e1928');
+        hpGrad.addColorStop(0.6, '#e63946');
+        hpGrad.addColorStop(1, '#ff6b72');
+        ctx.fillStyle = hpGrad;
+        ctx.fillRect(cx + 1, 47, cellW - 2, cellH - 2);
+        ctx.fillStyle = 'rgba(255, 235, 235, 0.26)';
+        ctx.fillRect(cx + 2, 48, cellW - 4, 3);
+        ctx.restore();
+      }
+
+      ctx.strokeStyle = i < snap.hp ? '#d4747d' : '#4e586b';
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(cx, 46, cellW, cellH);
+    }
 
     ctx.font = '600 11px system-ui, sans-serif';
-    ctx.fillStyle = '#f7f0e1';
-    ctx.fillText(`HP ${Math.ceil(snap.hp)}/${snap.maxHp}`, barX + hpW + 8, 57);
+    ctx.fillStyle = snap.hp === 1 ? '#ff8080' : '#f7f0e1';
+    ctx.fillText(`HP ${Math.ceil(snap.hp)}/${snap.maxHp}`, barX + snap.maxHp * (cellW + cellGap) + 2, 57);
 
     // Jet Fuel Bar — physically wider when Enhanced Armor (2.5x longer flight time!)
     const fuelW = enhanced ? 228 : 138;
@@ -124,24 +144,55 @@ export class HudRenderer {
     ctx.fillStyle = enhanced ? '#ffe082' : '#a9eaff';
     ctx.fillText(`JET`, barX + fuelW + 8, 77);
 
-    // Super Beam Meter (shown when Enhanced Armor is active!)
+    // Enhanced Armor Countdown Bar + Super Beam Meter
     if (enhanced) {
+      const timeW = 200;
+      const timeRatio = Math.max(
+        0,
+        Math.min(1, snap.enhancedMaxDuration > 0 ? snap.enhancedTimer / snap.enhancedMaxDuration : 0),
+      );
+      const expiring = snap.enhancedTimer <= 2.0;
+      const warnPulse = expiring ? 0.65 + Math.sin(time * 16) * 0.35 : 1;
+
+      ctx.fillStyle = '#090c12';
+      ctx.fillRect(barX, 88, timeW, 12);
+      ctx.save();
+      ctx.globalAlpha = warnPulse;
+      const tg = ctx.createLinearGradient(barX, 0, barX + timeW, 0);
+      if (expiring) {
+        tg.addColorStop(0, '#b82525');
+        tg.addColorStop(1, '#ff9848');
+      } else {
+        tg.addColorStop(0, '#cc8418');
+        tg.addColorStop(1, '#ffe47a');
+      }
+      ctx.fillStyle = tg;
+      ctx.fillRect(barX, 88, timeW * timeRatio, 12);
+      ctx.restore();
+      ctx.strokeStyle = expiring ? '#ff6f59' : '#b89438';
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(barX, 88, timeW, 12);
+
+      ctx.font = '700 11px system-ui, sans-serif';
+      ctx.fillStyle = expiring ? '#ff967a' : '#ffe38a';
+      ctx.fillText(`TIME ${Math.max(0, snap.enhancedTimer).toFixed(1)}s`, barX + timeW + 8, 98);
+
       const superW = 200;
       const superRatio = Math.max(0, Math.min(1, snap.superCharge / 100));
       const ready = snap.superCharge >= 100 && !snap.superActive;
       const pulse = 0.72 + Math.sin(time * 9) * 0.28;
 
       ctx.fillStyle = '#090c12';
-      ctx.fillRect(barX, 90, superW, 15);
+      ctx.fillRect(barX, 110, superW, 15);
       const sg = ctx.createLinearGradient(barX, 0, barX + superW, 0);
       sg.addColorStop(0, '#e67e22');
       sg.addColorStop(0.6, '#ffcf48');
       sg.addColorStop(1, '#fff6c2');
       ctx.fillStyle = sg;
-      ctx.fillRect(barX, 90, superW * superRatio, 15);
+      ctx.fillRect(barX, 110, superW * superRatio, 15);
       ctx.strokeStyle = ready ? `rgba(255, 240, 150, ${pulse})` : '#66522e';
       ctx.lineWidth = ready ? 2 : 1.2;
-      ctx.strokeRect(barX, 90, superW, 15);
+      ctx.strokeRect(barX, 110, superW, 15);
 
       ctx.font = '700 11px system-ui, sans-serif';
       ctx.fillStyle = ready ? '#fff3a8' : '#d6b66f';
@@ -149,7 +200,7 @@ export class HudRenderer {
       ctx.fillText(
         snap.superActive ? 'FIRING!' : ready ? beamKey : `BEAM ${Math.floor(snap.superCharge)}%`,
         barX + superW + 8,
-        101,
+        121,
       );
     } else {
       ctx.font = '600 11px system-ui, sans-serif';

@@ -7,6 +7,8 @@ import type { ArmorForm, Platform, PlayerAnimName, Rect } from '../types/game';
 
 export const PLAYER_SCALE = 0.635;
 export const CORES_FOR_ENHANCED = 3;
+export const MAX_PLAYER_HP = 3;
+export const ENHANCED_DURATION = 8.0;
 
 export interface PlayerStatsConfig {
   maxFuel: number;
@@ -65,13 +67,14 @@ export class Player {
   readonly height = 82;
 
   form: ArmorForm = 'normal';
-  hp = 100;
-  displayHp = 100;
-  maxHp = 100;
+  hp = MAX_PLAYER_HP;
+  displayHp = MAX_PLAYER_HP;
+  maxHp = MAX_PLAYER_HP;
 
   fuel = ARMOR_CONFIG.normal.maxFuel;
   powerCores = 0;
   superCharge = 0; // 0..100; jumps to 100 on Enhanced Armor transformation!
+  enhancedTimer = 0;
 
   grounded = true;
   coyoteTimer = 0;
@@ -114,12 +117,13 @@ export class Player {
     this.vy = 0;
     this.facing = 1;
     this.form = 'normal';
-    this.hp = 100;
-    this.displayHp = 100;
-    this.maxHp = 100;
+    this.hp = MAX_PLAYER_HP;
+    this.displayHp = MAX_PLAYER_HP;
+    this.maxHp = MAX_PLAYER_HP;
     this.fuel = ARMOR_CONFIG.normal.maxFuel;
     this.powerCores = 0;
     this.superCharge = 0;
+    this.enhancedTimer = 0;
     this.grounded = true;
     this.coyoteTimer = 0;
     this.airTime = 0;
@@ -211,11 +215,10 @@ export class Player {
         particles.spawnRing(this.x, this.y - 46, '#ffd15c', 95, 0.35);
       }
     } else {
-      // Bonus core in Enhanced Armor: refill Super Beam & heal!
+      // Bonus core in Enhanced Armor: refill Super Beam (strict 8s timer & HP unaffected)
       this.superCharge = Math.min(100, this.superCharge + 40);
-      this.hp = Math.min(this.maxHp, this.hp + 20);
       sound.playOrbCollect(3);
-      particles.spawnText(this.x, this.y - 96, '+40% SUPER  +20 HP', '#ffe07a', 17, 1.0);
+      particles.spawnText(this.x, this.y - 96, '+40% SUPER', '#ffe07a', 17, 1.0);
       particles.spawnRing(this.x, this.y - 46, '#ffe07a', 110, 0.38);
     }
   }
@@ -227,9 +230,9 @@ export class Player {
   ): void {
     this.powerCores = CORES_FOR_ENHANCED;
     this.form = 'enhanced';
+    this.enhancedTimer = ENHANCED_DURATION;
     this.fuel = ARMOR_CONFIG.enhanced.maxFuel;
     this.superCharge = 100; // Immediately ready to unleash the Super Beam!
-    this.hp = Math.min(this.maxHp, this.hp + 35);
     this.transformTimer = this.transformTotal;
     this.invulnTimer = 1.65;
     this.vx = 0;
@@ -242,9 +245,21 @@ export class Player {
     particles.spawnRing(this.x, this.y - 52, '#ffe88a', 260, 0.6);
     particles.spawnRing(this.x, this.y - 52, '#ffae38', 180, 0.48);
     particles.spawnBurst(this.x, this.y - 52, 42, '#ffe074', 120, 440, 6, -40, 0.65);
-    particles.spawnText(this.x, this.y - 122, 'ENHANCED ARMOR!', '#ffe680', 26, 1.5);
-    particles.spawnText(this.x, this.y - 94, 'SUPER BEAM READY [U / E]', '#ffd052', 16, 1.6);
+    particles.spawnText(this.x, this.y - 122, `ENHANCED ARMOR! (${ENHANCED_DURATION}s)`, '#ffe680', 24, 1.5);
+    particles.spawnText(this.x, this.y - 94, 'SUPER BEAM READY', '#ffd052', 16, 1.6);
     onTransformStart();
+  }
+
+  revertToNormalArmor(particles: ParticleSystem, sound: SoundEngine): void {
+    this.form = 'normal';
+    this.enhancedTimer = 0;
+    this.powerCores = 0;
+    this.superCharge = 0;
+    this.fuel = Math.min(this.fuel, ARMOR_CONFIG.normal.maxFuel);
+    sound.playRevertToNormal();
+    particles.spawnRing(this.x, this.y - 48, '#5ee7ff', 145, 0.45);
+    particles.spawnBurst(this.x, this.y - 48, 22, '#7ce8ff', 80, 220, 4, -20, 0.42);
+    particles.spawnText(this.x, this.y - 102, 'NORMAL ARMOR', '#7ce8ff', 20, 1.2);
   }
 
   tryStartSuperBeam(sound: SoundEngine, particles: ParticleSystem): boolean {
@@ -279,20 +294,20 @@ export class Player {
     return true;
   }
 
-  damage(amount: number, knockDir: 1 | -1, sound: SoundEngine, particles: ParticleSystem): boolean {
+  damage(_amount: number, knockDir: 1 | -1, sound: SoundEngine, particles: ParticleSystem): boolean {
     if (this.invulnTimer > 0 || this.transformTimer > 0 || this.superBeam.phase !== 'none') {
       return false;
     }
-    this.hp = Math.max(0, this.hp - amount);
-    this.invulnTimer = 0.92;
-    this.hurtTimer = 0.16;
+    this.hp = Math.max(0, this.hp - 1);
+    this.invulnTimer = 1.25;
+    this.hurtTimer = 0.18;
     this.vx = knockDir * 220;
     this.vy = -210;
     this.grounded = false;
     this.flying = false;
     sound.playPlayerHurt();
     particles.spawnBurst(this.x, this.y - 46, 16, '#ff6157', 80, 240, 4.5, 280, 0.35);
-    particles.spawnText(this.x, this.y - 90, `-${amount}`, '#ff7066', 18, 0.7);
+    particles.spawnText(this.x, this.y - 90, '-1 HP', '#ff7066', 18, 0.75);
     return true;
   }
 
@@ -309,9 +324,9 @@ export class Player {
     onConsumeJump: () => void,
     onSuperFire: () => void,
   ): void {
-    // Delayed damage bar drain
+    // Smooth delayed damage trail for the 3-segment HP gauge
     if (this.displayHp > this.hp) {
-      this.displayHp = Math.max(this.hp, this.displayHp - dt * 55);
+      this.displayHp = Math.max(this.hp, this.displayHp - dt * 2.5);
     } else {
       this.displayHp = this.hp;
     }
@@ -324,9 +339,17 @@ export class Player {
     if (this.shootAnimTimer > 0) this.shootAnimTimer = Math.max(0, this.shootAnimTimer - dt);
     if (this.dropThroughTimer > 0) this.dropThroughTimer = Math.max(0, this.dropThroughTimer - dt);
 
-    // Passive slow Super Beam recharge in Enhanced Armor
-    if (this.form === 'enhanced' && this.superBeam.phase === 'none' && this.superCharge < 100) {
-      this.superCharge = Math.min(100, this.superCharge + dt * 5.8);
+    // Passive slow Super Beam recharge & 8-second countdown in Enhanced Armor
+    if (this.form === 'enhanced') {
+      if (this.superBeam.phase === 'none' && this.superCharge < 100) {
+        this.superCharge = Math.min(100, this.superCharge + dt * 5.8);
+      }
+      if (this.transformTimer <= 0) {
+        this.enhancedTimer = Math.max(0, this.enhancedTimer - dt);
+        if (this.enhancedTimer <= 0 && this.superBeam.phase === 'none') {
+          this.revertToNormalArmor(particles, sound);
+        }
+      }
     }
 
     // Transformation cinematic lock

@@ -129,24 +129,45 @@ export class PickupManager {
         ctx.closePath();
         ctx.fill();
       } else if (item.kind === 'health_vial') {
-        // Crimson Elixir vial
-        ctx.fillStyle = 'rgba(255, 70, 88, 0.35)';
+        // HP Recovery Tool: glowing crimson potion with crisp white cross
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        const hg = ctx.createRadialGradient(0, 2, 3, 0, 2, 24);
+        hg.addColorStop(0, 'rgba(255, 110, 125, 0.72)');
+        hg.addColorStop(0.55, 'rgba(235, 45, 65, 0.34)');
+        hg.addColorStop(1, 'rgba(200, 20, 40, 0)');
+        ctx.fillStyle = hg;
         ctx.beginPath();
-        ctx.arc(0, 2, 18, 0, Math.PI * 2);
+        ctx.arc(0, 2, 24, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = '#e63946';
+        ctx.restore();
+
+        // Bottle neck & cork
+        ctx.fillStyle = '#d9cfb8';
+        ctx.strokeStyle = '#2b090e';
+        ctx.lineWidth = 1.6;
+        ctx.fillRect(-4, -12, 8, 7);
+        ctx.strokeRect(-4, -12, 8, 7);
+        ctx.fillStyle = '#a47148';
+        ctx.fillRect(-3.5, -15, 7, 3.5);
+
+        // Glass flask body
+        const bg = ctx.createRadialGradient(-3, 0, 2, 0, 4, 12);
+        bg.addColorStop(0, '#ff8592');
+        bg.addColorStop(0.55, '#e63946');
+        bg.addColorStop(1, '#8d1422');
+        ctx.fillStyle = bg;
         ctx.strokeStyle = '#2b090e';
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.arc(0, 4, 9, 0, Math.PI * 2);
+        ctx.arc(0, 3, 11, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
-        ctx.fillStyle = '#d9cfb8';
-        ctx.fillRect(-3.5, -9, 7, 6);
-        ctx.fillStyle = '#ffb3ba';
-        ctx.beginPath();
-        ctx.arc(-3, 2, 2.5, 0, Math.PI * 2);
-        ctx.fill();
+
+        // Crisp white medical recovery cross
+        ctx.fillStyle = '#fff9f5';
+        ctx.fillRect(-2, -2, 4, 10);
+        ctx.fillRect(-5, 1, 10, 4);
       } else if (item.kind === 'score_gem') {
         // Small azure Castlevania jewel
         ctx.fillStyle = '#4ad2ff';

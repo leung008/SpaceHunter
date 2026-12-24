@@ -253,4 +253,6 @@ export interface HudSnapshot {
   controlScheme: ControlScheme;
   gamepadConnected: boolean;
   gamepadName: string;
+  enhancedTimer: number;
+  enhancedMaxDuration: number;
 }

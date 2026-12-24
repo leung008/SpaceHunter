@@ -281,7 +281,7 @@ export class EnemyManager {
           vx: e.facing * 350,
           vy: -20,
           radius: 11,
-          damage: 14,
+          damage: 1,
           life: 2.3,
           pierce: 1,
         });
@@ -401,7 +401,7 @@ export class EnemyManager {
             vx: e.facing * (p2 ? 410 : 330),
             vy: 0,
             radius: 22,
-            damage: 20,
+            damage: 1,
             life: 2.8,
             pierce: 1,
           });
@@ -419,7 +419,7 @@ export class EnemyManager {
               vx: Math.cos(ang) * (p2 ? 360 : 300),
               vy: Math.sin(ang) * (p2 ? 360 : 300),
               radius: 14,
-              damage: 18,
+              damage: 1,
               life: 3.4,
               pierce: 1,
             });
@@ -442,7 +442,7 @@ export class EnemyManager {
               vx: dir * (p2 ? 370 : 290),
               vy: 0,
               radius: 22,
-              damage: 18,
+              damage: 1,
               life: 2.6,
               pierce: 1,
             });

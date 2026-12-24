@@ -7,7 +7,7 @@ import { InputManager } from '../engine/input';
 import { ParticleSystem } from '../engine/particles';
 import { EnemyManager, getEnemyHitbox } from '../entities/enemies';
 import { PickupManager } from '../entities/pickups';
-import { CORES_FOR_ENHANCED, Player } from '../entities/player';
+import { CORES_FOR_ENHANCED, ENHANCED_DURATION, Player } from '../entities/player';
 import { ProjectileManager } from '../entities/projectiles';
 import { BackgroundRenderer } from '../stage/backgroundRenderer';
 import {
@@ -371,7 +371,7 @@ export class SpaceHunterGame {
       this.player.vx = 0;
       this.player.vy = -120;
       this.player.fuel = this.player.config.maxFuel;
-      this.player.damage(12, -1, this.sound, this.particles);
+      this.player.damage(1, -1, this.sound, this.particles);
       this.particles.spawnText(this.player.x, this.player.y - 96, 'RECOVERED', '#a8d8ff', 15, 0.9);
     }
 
@@ -723,9 +723,16 @@ export class SpaceHunterGame {
           this.onTransformTriggered();
         });
       } else if (item.kind === 'health_vial') {
-        this.player.hp = Math.min(this.player.maxHp, this.player.hp + 30);
-        this.sound.playOrbCollect(2);
-        this.particles.spawnText(this.player.x, this.player.y - 88, '+30 HP', '#ff7b88', 17, 0.9);
+        if (this.player.hp < this.player.maxHp) {
+          this.player.hp = Math.min(this.player.maxHp, this.player.hp + 1);
+          this.sound.playOrbCollect(2);
+          this.particles.spawnRing(this.player.x, this.player.y - 46, '#ff6b78', 88, 0.34);
+          this.particles.spawnText(this.player.x, this.player.y - 88, '+1 HP', '#ff808e', 18, 0.95);
+        } else {
+          this.score += 150;
+          this.sound.playOrbCollect(2);
+          this.particles.spawnText(this.player.x, this.player.y - 88, 'HP FULL +150', '#ffe082', 16, 0.9);
+        }
       } else if (item.kind === 'score_gem') {
         this.score += 100;
         this.sound.playCandelabraBreak();
@@ -773,10 +780,18 @@ export class SpaceHunterGame {
       this.particles.spawnText(enemy.x, enemy.y - 160, 'VANQUISHED!', '#ffe58a', 30, 1.8);
       // Spawn iconic floating Stage Clear Magic Crystal Orb at arena center!
       this.pickups.spawn('boss_orb', 5560, 460, 0, -80);
-    } else if (dropCore) {
-      this.pickups.spawn('power_core', enemy.x, enemy.y - 36, (Math.random() - 0.5) * 75, -260);
-    } else if (this.player.hp < 55 && Math.random() < 0.25) {
-      this.pickups.spawn('health_vial', enemy.x, enemy.y - 32, 0, -220);
+    } else {
+      // Independent random HP recovery tool drop on monster death
+      const hpDropChance = this.player.hp < this.player.maxHp ? 0.38 : 0.22;
+      const dropHp = Math.random() < hpDropChance;
+      if (dropCore && dropHp) {
+        this.pickups.spawn('power_core', enemy.x - 10, enemy.y - 36, -65, -260);
+        this.pickups.spawn('health_vial', enemy.x + 10, enemy.y - 32, 65, -230);
+      } else if (dropCore) {
+        this.pickups.spawn('power_core', enemy.x, enemy.y - 36, (Math.random() - 0.5) * 75, -260);
+      } else if (dropHp) {
+        this.pickups.spawn('health_vial', enemy.x, enemy.y - 32, (Math.random() - 0.5) * 55, -225);
+      }
     }
   }
 
@@ -810,6 +825,8 @@ export class SpaceHunterGame {
       controlScheme: this.input.getControlScheme(),
       gamepadConnected: this.input.isGamepadConnected(),
       gamepadName: this.input.getGamepadName(),
+      enhancedTimer: this.player.enhancedTimer,
+      enhancedMaxDuration: ENHANCED_DURATION,
     };
   }
 

@@ -378,6 +378,27 @@ export class SoundEngine {
     });
   }
 
+  playRevertToNormal(): void {
+    if (!this.ctx || !this.masterGain || this.muted) return;
+    const t = this.ctx.currentTime;
+    const notes = [587.33, 440.0, 329.63, 220.0];
+    notes.forEach((freq, i) => {
+      if (!this.ctx || !this.masterGain) return;
+      const osc = this.ctx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, t + i * 0.055);
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.85, t + i * 0.055 + 0.14);
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t + i * 0.055);
+      g.gain.linearRampToValueAtTime(0.14, t + i * 0.055 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.055 + 0.18);
+      osc.connect(g);
+      g.connect(this.masterGain);
+      osc.start(t + i * 0.055);
+      osc.stop(t + i * 0.055 + 0.2);
+    });
+  }
+
   playSuperBeamCharge(): void {
     if (!this.ctx || !this.masterGain || this.muted) return;
     const t = this.ctx.currentTime;

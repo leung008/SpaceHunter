@@ -6,9 +6,10 @@ A gothic Castlevania-style 2D action-platformer built for the web with Vite, Typ
 
 ## Armor Forms & Core Mechanics
 
+- **3 HP & Recovery Drops** — You have **3 discrete HP** (each enemy hit, projectile, or pitfall costs 1 HP). Defeated monsters randomly drop glowing crimson **HP recovery vials** (`+1 HP`, or `+150` score when already at full `3/3` HP).
 - **Normal Armor** — Red armor with cyan thrusters, cyan blaster, energy blade melee (slices enemy projectiles), jumping with coyote time and jump buffering, and **short-term jetpack flight (`1.35s`)**.
-- **Power-Up Drops & Evolution** — Defeated mobs randomly drop golden **Solar Armor Cores**. Collecting **3 cores** triggers a shockwave transformation into **Enhanced Armor** (`+35 HP`, knockback burst, fanfare).
-- **Enhanced Armor** — Golden winged armor with heavy piercing plasma lance + twin wing bolts, wider golden melee crescent, flight afterimages, **`3.40s` jetpack flight (~2.5× longer)**, and immediate **Super Beam** readiness.
+- **Power-Up Drops & 8-Second Evolution** — Defeated mobs randomly drop golden **Solar Armor Cores**. Collecting **3 cores** transforms you into **Enhanced Armor** for **8 seconds**, after which you automatically revert back to Normal Armor (`0/3` cores).
+- **Enhanced Armor (8s)** — Golden winged armor with heavy piercing plasma lance + twin wing bolts, wider golden melee crescent, flight afterimages, **`3.40s` jetpack flight (~2.5× longer)**, and immediate **Super Beam** readiness.
 - **Hyperion Super Beam (`U` / `E` / `Q` / `F`)** — Fires a screen-spanning golden beam that obliterates all non-boss mobs in front of the character and deals sustained heavy damage to the Stage 1 boss (`Dread Archon`).
 
 ## Controls
